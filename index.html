@@ -143,6 +143,9 @@ canvas.pad{display:block;width:100%;height:150px;border:2px solid var(--line);bo
 @media(max-width:600px){body{font-size:17px}nav a{padding:8px 9px;font-size:16px}.brand{font-size:25px}table{font-size:14px}}
 @media(max-width:480px){.hrow{padding-top:8px}.brand{font-size:22px}.status{font-size:12px}header{border-bottom-width:2px}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0 8px}nav a{min-height:40px;padding:4px 2px;font-size:14px;justify-content:center;text-align:center;border:2px solid var(--line);border-radius:6px;margin:0}nav a.on{background:var(--ink);color:var(--bg);border-bottom:2px solid var(--line);margin:0}main{padding:12px 0 40px}h1{font-size:28px}h2{font-size:22px;margin-top:22px}.card{padding:14px;border-width:2px}.q{font-size:20px;margin-bottom:12px}.opt{font-size:17px;min-height:48px;padding:8px 12px}.btn{min-height:46px;padding:8px 14px;font-size:16px}input.ans{font-size:20px;min-height:50px}.tile{min-height:0;padding:12px}.tile .big{font-size:32px}.tile b{font-size:18px}.flash .w{font-size:34px}.meta{margin-bottom:6px}.prog{margin-bottom:10px}}
 .q input.ans.inl{width:auto;min-width:5em;max-width:100%;min-height:46px;font-size:19px;padding:4px 8px;margin:3px 2px;vertical-align:baseline}
+.tl{display:flex;gap:4px;margin:6px 0 4px}.tl span{flex:1;min-width:0;border:2px solid var(--line);border-radius:6px;text-align:center;padding:4px 2px;font-size:14px;line-height:1.25}.tl span.on{background:var(--ink);color:var(--bg);font-weight:700}
+.tlrow{margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.chunks .opt{min-width:0;width:auto;padding:8px 12px;font-size:18px}.bwords{font-size:20px;line-height:1.5;min-height:3.2em}
 .tmap p{margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line)}
 .why,.whynot,.yours{margin:12px 0 0;padding:10px 12px;border:2px solid var(--line);border-radius:8px;line-height:1.5}
 .why{border-left-width:6px}
@@ -296,7 +299,7 @@ window.VERBS = (function () {
     esistere: { pp: "esistito", e: 1 },
     stendere: { pr: "stes", pp: "steso" },
     estendere: { pr: "estes", pp: "esteso" },
-    coinvolgere: { pr: "coinvols", pp: "coinvolto" }, pretendere: { pr: "pretes", pp: "preteso" }, arrendere: { pr: "arres", pp: "arreso" },
+    coinvolgere: { pr: "coinvols", pp: "coinvolto" }, esplodere: { pr: "esplos", pp: "esploso" }, diffondere: { pr: "diffus", pp: "diffuso" }, pretendere: { pr: "pretes", pp: "preteso" }, arrendere: { pr: "arres", pp: "arreso" },
     appendere: { pr: "appes", pp: "appeso" },
     sospendere: { pr: "sospes", pp: "sospeso" },
     dipendere: { pr: "dipes", pp: "dipeso", e: 1 }
@@ -323,8 +326,8 @@ window.VERBS = (function () {
     promuovere: "muovere", commuovere: "muovere", rimuovere: "muovere", scomparire: "apparire", comparire: "apparire",
     rimanere: null, raggiungere: null, convincere: null, sorridere: null
   };
-  const AUX_E = new Set(sp("arrivare partire entrare tornare ritornare restare diventare durare costare sembrare bastare dimagrire ingrassare invecchiare morire nascere cadere accadere succedere piacere dispiacere riuscire uscire crescere apparire sparire scomparire esistere fuggire guarire impazzire svenire andare venire essere stare rimanere giungere sorgere evadere emergere capitare scappare dipendere occorrere servire mancare"));
-  const ISC = new Set(sp("finire capire preferire pulire spedire costruire colpire gestire unire sparire suggerire ubbidire obbedire tradire impedire fornire garantire restituire condire definire stabilire trasferire inserire favorire guarire dimagrire impazzire arricchire diminuire distribuire contribuire istruire reagire agire chiarire approfondire arrossire fallire ferire smaltire sostituire esaurire custodire"));
+  const AUX_E = new Set(sp("esplodere arrivare partire entrare tornare ritornare restare diventare durare costare sembrare bastare dimagrire ingrassare invecchiare morire nascere cadere accadere succedere piacere dispiacere riuscire uscire crescere apparire sparire scomparire esistere fuggire guarire impazzire svenire andare venire essere stare rimanere giungere sorgere evadere emergere capitare scappare dipendere occorrere servire mancare"));
+  const ISC = new Set(sp("rapire finire capire preferire pulire spedire costruire colpire gestire unire sparire suggerire ubbidire obbedire tradire impedire fornire garantire restituire condire definire stabilire trasferire inserire favorire guarire dimagrire impazzire arricchire diminuire distribuire contribuire istruire reagire agire chiarire approfondire arrossire fallire ferire smaltire sostituire esaurire custodire"));
 
   const isV = s => /[aeiou]/.test(s);
   function parse(inf0) {
@@ -2055,7 +2058,7 @@ window.IPO = (function () {
 3) Warunek z III: <b>avessi risparmiato</b>. Skutek z II: <b>comprerei</b>.<br>
 → <b>Se l'anno scorso avessi risparmiato di più, adesso comprerei una Panda.</b></p>`;
 
-  return { L, exam, many, TH, pair, plFull, itFull, levels: Object.keys(L).map(Number) };
+  return { L, exam, many, TH, pair, plFull, itFull, itFrame, ipoX, formsFor, C, R, SUBJ, T, MARK, TYPN, fem, levels: Object.keys(L).map(Number) };
 })();
 
 </script>
@@ -2418,6 +2421,42 @@ I miei amici dicono che sono matto e che sarebbe molto più comodo prendere un a
     ["Che cosa pensano gli amici?", ["che sarebbe più comodo prendere un aereo", "che è un'ottima idea", "che deve comprare una macchina nuova"], 0, "dicono che sono matto e che sarebbe molto più comodo prendere un aereo", ["", "Mówią, że jest „matto” — szalony.", "O nowym aucie nie ma mowy."]],
     ["Che cosa racconterà un giorno?", ["le curve, i passi di montagna e la piccola macchina", "il viaggio in aereo", "il prezzo della Panda"], 0, "parlerò delle curve, dei passi di montagna e di quella piccola macchina", ["", "Mówi wprost: „non parlerò dell'aereo”.", "O cenie w tym fragmencie nie ma mowy."]]
   ] }
+,
+{ id: "r-piombo", n: "Gli anni di piombo", lvl: "B2", topic: "Historia (lekcja)",
+  body: `Con l'espressione «anni di piombo» si indica in Italia il periodo che va dalla fine degli anni Sessanta all'inizio degli anni Ottanta, segnato da attentati, stragi e violenza politica. Il piombo è quello dei proiettili. L'espressione si diffuse anche grazie al film di Margarethe von Trotta «Anni di piombo», che nel 1981 vinse il Leone d'oro a Venezia.
+
+Il 12 dicembre 1969 una bomba esplose nella Banca Nazionale dell'Agricoltura, in piazza Fontana, a Milano: morirono diciassette persone e ottantotto rimasero ferite. Molti considerano questa strage l'inizio della cosiddetta «strategia della tensione»: una serie di attentati volti a diffondere la paura nel Paese.
+
+Negli anni seguenti agirono gruppi armati di estrema destra e di estrema sinistra. Le Brigate Rosse colpivano giudici, giornalisti, politici e dirigenti d'azienda; spesso usavano la gambizzazione, cioè sparavano alle gambe delle vittime per intimidirle. Il 16 marzo 1978 rapirono Aldo Moro, presidente della Democrazia Cristiana, e uccisero i cinque uomini della sua scorta. Dopo cinquantacinque giorni, il 9 maggio, il suo corpo fu trovato a Roma, in una Renault 4 rossa.
+
+Il 2 agosto 1980, alle 10.25, una bomba esplose nella sala d'attesa della stazione di Bologna e uccise ottantacinque persone: fu la strage più grave della storia della Repubblica. Ancora oggi l'orologio della stazione è fermo alle 10.25.
+
+Chi era giovane in quegli anni racconta una vita sospesa: si viveva alla giornata e molti avevano paura perfino di prendere il treno. Eppure il Paese non si arrese: la speranza spinse migliaia di persone a scendere in piazza contro la violenza.`,
+  gl: [["gli anni di piombo", "lata ołowiu"], ["segnato da", "naznaczony"], ["la strage", "masakra"], ["l'attentato", "zamach"], ["il proiettile", "pocisk"], ["la strategia della tensione", "strategia napięcia"], ["volto a", "mający na celu"], ["agire", "działać"], ["colpire", "uderzać, atakować"], ["la gambizzazione", "strzelanie w nogi"], ["rapire", "porwać"], ["la scorta", "ochrona, obstawa"], ["sospeso", "zawieszony"], ["vivere alla giornata", "żyć z dnia na dzień"], ["arrendersi", "poddać się"], ["esplose, morirono, rapirono, fu", "passato remoto — czas historii (esplodere, morire, rapire, essere)"]],
+  qs: [
+    ["Che periodo indica l'espressione «anni di piombo»?", ["dalla fine degli anni Sessanta all'inizio degli anni Ottanta", "solo l'anno 1980", "gli anni della seconda guerra mondiale"], 0, "il periodo che va dalla fine degli anni Sessanta all'inizio degli anni Ottanta", ["", "Rok 1980 to tylko jedno z wydarzeń (Bolonia), a nie cały okres.", "O wojnie tekst w ogóle nie mówi."]],
+    ["Da dove viene, tra l'altro, il nome «anni di piombo»?", ["da un film tedesco premiato a Venezia", "da un libro di Aldo Moro", "dal nome di una banca"], 0, "L'espressione si diffuse anche grazie al film di Margarethe von Trotta «Anni di piombo», che nel 1981 vinse il Leone d'oro a Venezia", ["„Il piombo” to ołów kul; nazwę spopularyzował film.", "O książce Moro tekst nie wspomina.", "Bank pojawia się tylko jako miejsce zamachu."]],
+    ["Che cosa è successo il 12 dicembre 1969?", ["una bomba è esplosa in una banca di piazza Fontana, a Milano", "le Brigate Rosse hanno rapito Aldo Moro", "è esplosa una bomba alla stazione di Bologna"], 0, "Il 12 dicembre 1969 una bomba esplose nella Banca Nazionale dell'Agricoltura, in piazza Fontana, a Milano", ["", "Porwanie Moro to 16 marca 1978 roku.", "Zamach w Bolonii to 2 sierpnia 1980 roku."]],
+    ["Che cos'era la gambizzazione?", ["sparare alle gambe delle vittime per intimidirle", "un tipo di rapimento", "una manifestazione contro la violenza"], 0, "spesso usavano la gambizzazione, cioè sparavano alle gambe delle vittime per intimidirle", ["„Cioè” wprowadza wyjaśnienie: strzelanie w nogi, żeby zastraszyć.", "Porwanie to „rapimento” — inne słowo.", "Manifestacje są w ostatnim akapicie i to coś zupełnie innego."]],
+    ["Perché l'orologio della stazione di Bologna segna sempre le 10.25?", ["ricorda l'ora della strage", "è rotto da anni e nessuno lo ripara", "è l'ora di partenza del primo treno"], 0, "Il 2 agosto 1980, alle 10.25, una bomba esplose… Ancora oggi l'orologio della stazione è fermo alle 10.25", ["Zegar upamiętnia godzinę wybuchu.", "Tekst nie mówi o awarii — to celowe upamiętnienie.", "O rozkładzie jazdy tekst milczy."]],
+    ["Vero o falso: alla fine la società si arrese alla violenza.", ["Falso", "Vero"], 0, "Eppure il Paese non si arrese: la speranza spinse migliaia di persone a scendere in piazza contro la violenza", ["Fałsz — „non si arrese” = nie poddał się.", "Tekst mówi coś odwrotnego: ludzie wychodzili na ulice przeciw przemocy."]]
+  ] },
+{ id: "r-colf", n: "Una nuova colf per la famiglia Ferri", lvl: "B1", topic: "Praca (lekcja)",
+  body: `La famiglia Ferri vive a Torino e ha due bambini piccoli. Da quando entrambi i genitori lavorano a tempo pieno, la casa è sempre in disordine. Così hanno deciso di assumere una colf.
+
+Prima di firmare, la signora Ferri ha chiesto consiglio a un'amica avvocata. «Nel contratto devono esserci alcune cose fondamentali», le ha spiegato l'amica: «il tipo di contratto, le mansioni, l'orario di lavoro, il luogo di lavoro e, naturalmente, l'altezza dello stipendio. E controlla sempre le regole in vigore, perché cambiano spesso.»
+
+Dopo tre colloqui hanno scelto Rosa, una signora di cinquant'anni, precisa e un po' pignola. Lavorerà quattro mattine alla settimana, dalle otto all'una. Le sue mansioni saranno pulire la casa, stirare e, a volte, preparare il pranzo per i bambini.
+
+La prima settimana non è stata facile: Rosa ha spostato mezza casa per pulire meglio e il signor Ferri non trovava più le chiavi della macchina. Ma dopo un mese nessuno in famiglia riesce a immaginare la vita senza di lei.`,
+  gl: [["a tempo pieno", "na pełen etat"], ["in disordine", "w nieładzie"], ["assumere", "zatrudnić"], ["fondamentale", "podstawowy"], ["le mansioni", "obowiązki"], ["l'orario di lavoro", "godziny pracy"], ["in vigore", "obowiązujący"], ["il colloquio", "rozmowa (kwalifikacyjna)"], ["pignolo", "drobiazgowy"], ["stirare", "prasować"], ["spostare", "przestawiać"]],
+  qs: [
+    ["Perché i Ferri hanno deciso di assumere una colf?", ["lavorano tutti e due a tempo pieno e la casa è in disordine", "hanno comprato una casa più grande", "la nonna non può più aiutarli"], 0, "Da quando entrambi i genitori lavorano a tempo pieno, la casa è sempre in disordine", ["„Entrambi” = oboje.", "O nowym domu tekst nie mówi.", "Babcia w tekście się nie pojawia."]],
+    ["Chi ha aiutato la signora Ferri con il contratto?", ["un'amica avvocata", "il signor Ferri", "un'agenzia per il lavoro"], 0, "la signora Ferri ha chiesto consiglio a un'amica avvocata", ["", "Pan Ferri pojawia się dopiero przy zgubionych kluczach.", "O agencji tekst nie wspomina."]],
+    ["Quante ore lavorerà Rosa ogni settimana?", ["venti", "quattro", "quaranta"], 0, "Lavorerà quattro mattine alla settimana, dalle otto all'una", ["4 poranki × 5 godzin (od 8 do 13) = 20 godzin.", "Cztery to liczba poranków, nie godzin.", "40 godzin to pełny etat — tu są tylko poranki."]],
+    ["Che cosa NON rientra nelle mansioni di Rosa?", ["accompagnare i bambini a scuola", "stirare", "pulire la casa"], 0, "Le sue mansioni saranno pulire la casa, stirare e, a volte, preparare il pranzo per i bambini", ["Odprowadzania dzieci nie ma na liście obowiązków.", "Prasowanie („stirare”) jest na liście.", "Sprzątanie jest na liście."]],
+    ["Che cosa significa che Rosa è «un po' pignola»?", ["è molto precisa e attenta a ogni dettaglio", "lavora molto lentamente", "è molto simpatica"], 0, "una signora di cinquant'anni, precisa e un po' pignola", ["„Pignolo” = drobiazgowy, czepialski — dlatego przestawiła pół domu.", "O tempie pracy tekst nic nie mówi.", "„Simpatica” to inne słowo."]]
+  ] }
   ];
 
   const cloze = [
@@ -2479,7 +2518,23 @@ L'ultimo punto erano le {varie|w:sprawy różne|„varie ed eventuali” = spraw
 
 {Siccome/Dato che/Visto che/Poiché|c:skoro, ponieważ|przyczyna na początku zdania → siccome} le strade erano scivolose, ho lasciato la macchina in albergo e ho camminato sotto i portici. {Mentre|c:podczas gdy|równoczesność: czynność w toku → mentre + imperfetto} {passeggiavo|v:passeggiare,impf,0|czynność w toku (tło) po „mentre” → imperfetto}, {ho visto|v:vedere,pp,0|nagłe zdarzenie na tle → passato prossimo; vedere → visto} una vecchia Panda parcheggiata davanti a un'osteria.
 
-Il proprietario era seduto al tavolino. Gli ho chiesto se {volesse/voleva|v:volere,cimp+impf,2|pytanie zależne w przeszłości: staranniej congiuntivo imperfetto, potocznie imperfetto} venderla. Mi ha guardato e ha riso: «Se {avessi|v:avere,cimp,0|typ II: hipoteza o teraz → congiuntivo imperfetto} vent'anni di meno, forse. Ma questa macchina è la mia giovinezza!»` }
+Il proprietario era seduto al tavolino. Gli ho chiesto se {volesse/voleva|v:volere,cimp+impf,2|pytanie zależne w przeszłości: staranniej congiuntivo imperfetto, potocznie imperfetto} venderla. Mi ha guardato e ha riso: «Se {avessi|v:avere,cimp,0|typ II: hipoteza o teraz → congiuntivo imperfetto} vent'anni di meno, forse. Ma questa macchina è la mia giovinezza!»` },
+{ id: "c-piombo", n: "Gli anni di piombo (słówka i passato remoto)", lvl: "B2", topic: "Historia (lekcja)",
+  body: `In Italia si chiamano «anni di {piombo|w:ołów|il piombo = ołów; „anni di piombo” — lata ołowiu (od kul)}» gli anni tra la fine dei Sessanta e l'inizio degli Ottanta. Fu un periodo segnato da continue {stragi|w:masakry|la strage → le stragi (liczba mnoga)} e da molti {attentati|w:zamachy|l'attentato → gli attentati}.
+
+Molti attentati erano {volti|w:mające na celu|essere volto a — tu „attentati” (rodzaj męski, l.mn.) → volti} a diffondere la paura. Le Brigate Rosse {usavano|v:usare,impf,5|praktyka powtarzana w przeszłości → imperfetto} spesso la {gambizzazione|w:strzelanie w nogi|la gambizzazione}: sparavano alle gambe delle vittime.
+
+Il 2 agosto 1980 una bomba {esplose|v:esplodere,pr,2|data historyczna, zamknięte wydarzenie → passato remoto (esplodere → esplose, nieregularny)} alla stazione di Bologna. Nella sala d'attesa {morirono|v:morire,pr,5|historia → passato remoto (morire → morirono)} ottantacinque persone.
+
+Chi era giovane allora {viveva|v:vivere,impf,2|opis życia w tamtych latach → imperfetto} alla giornata. Ma la {speranza|w:nadzieja|la speranza} non {sparì|v:sparire,pr,2|historia, zamknięte zdarzenie → passato remoto (sparire → sparì)}: migliaia di persone scesero in piazza contro la violenza.` },
+{ id: "c-colf", n: "Il contratto della colf (słówka z lekcji)", lvl: "B1", topic: "Praca (lekcja)",
+  body: `Mia zia ha deciso di assumere una {colf|w:pomoc domowa|la colf — skrót od „collaboratrice familiare”}. Prima di firmare, l'avvocato le ha detto: «Bisogna che il contratto {sia|v:essere,cpres,2|„bisogna che” — konieczność → congiuntivo presente} chiaro.»
+
+Nel contratto ha fatto scrivere il {tipo|w:rodzaj|il tipo di contratto = rodzaj umowy} di contratto, le mansioni, l'{orario|w:godziny (pracy)|l'orario di lavoro = godziny pracy} di lavoro e il {luogo|w:miejsce|il luogo di lavoro = miejsce pracy} di lavoro.
+
+La parte più delicata era l'{altezza|w:wysokość|l'altezza dello stipendio = wysokość pensji (częściej: l'importo)} dello stipendio. Alla fine l'avvocato ha {stilato|w:sporządził|stilare = sporządzić dokument; imiesłów: stilato} un contratto semplice, secondo le regole {in vigore|w:obowiązujące|in vigore = obowiązujący; entrare in vigore = wejść w życie}.
+
+La colf è bravissima, ma un po' {pignola|w:drobiazgowa|pignolo → pignola (rodzaj żeński, bo „la colf”)}: se trova un bicchiere fuori posto, lo rimette subito nell'armadio.` }
   ];
 
   const GAP = /\{([^|{}]+)\|([^|{}]+)\|([^{}]*)\}/g;
@@ -3323,6 +3378,229 @@ window.LESSONS = [
 "type": "adj"
 }
 ]
+},
+{
+"id": "llav",
+"v": 1,
+"deck": "Lavoro e contratto (colf)",
+"n": "Lekcja: umowa o pracę (colf)",
+"words": [
+{
+"id": "llav-01",
+"it": "la colf",
+"pl": "pomoc domowa, pani do sprzątania",
+"ex": "Due volte a settimana viene la colf a pulire la casa.",
+"exPl": "Dwa razy w tygodniu przychodzi pani do sprzątania.",
+"note": "Skrót od „collaboratrice familiare”. Ta sama forma w l.mn.: le colf.",
+"type": "n"
+},
+{
+"id": "llav-02",
+"it": "l'altezza dello stipendio",
+"pl": "wysokość pensji",
+"ex": "Nel contratto deve essere indicata l'altezza dello stipendio.",
+"exPl": "W umowie musi być podana wysokość pensji.",
+"note": "Częściej mówi się: l'importo dello stipendio, la retribuzione (wynagrodzenie).",
+"type": "expr"
+},
+{
+"id": "llav-03",
+"it": "l'area di attività del dipendente",
+"pl": "zakres pracy pracownika",
+"ex": "Nella lettera di assunzione si descrive l'area di attività del dipendente.",
+"exPl": "W umowie o pracę opisuje się zakres pracy pracownika.",
+"note": "Il dipendente = pracownik (zatrudniony); il datore di lavoro = pracodawca.",
+"type": "expr"
+},
+{
+"id": "llav-04",
+"it": "il tipo di contratto",
+"pl": "rodzaj umowy",
+"ex": "Che tipo di contratto ti hanno offerto? — A tempo determinato, per un anno.",
+"exPl": "Jaką umowę ci zaproponowali? — Na czas określony, na rok.",
+"note": "A tempo determinato / indeterminato = na czas określony / nieokreślony. W notatkach: tipo del contratto.",
+"type": "expr"
+},
+{
+"id": "llav-05",
+"it": "l'orario di lavoro",
+"pl": "godziny pracy",
+"ex": "L'orario di lavoro è dalle nove alle diciassette.",
+"exPl": "Godziny pracy są od dziewiątej do siedemnastej.",
+"note": "L.mn.: gli orari di lavoro.",
+"type": "expr"
+},
+{
+"id": "llav-06",
+"it": "la forma di lavoro",
+"pl": "forma pracy",
+"ex": "Quale forma di lavoro preferisci: in ufficio o da remoto?",
+"exPl": "Jaką formę pracy wolisz: w biurze czy zdalnie?",
+"note": "Np. lavoro subordinato (etat), autonomo (na własny rachunek), da remoto (zdalnie), part-time.",
+"type": "expr"
+},
+{
+"id": "llav-07",
+"it": "il luogo di lavoro",
+"pl": "miejsce pracy",
+"ex": "Il luogo di lavoro della colf è la casa della famiglia.",
+"exPl": "Miejscem pracy pomocy domowej jest dom rodziny.",
+"note": "",
+"type": "expr"
+},
+{
+"id": "llav-08",
+"it": "stilare",
+"pl": "sporządzić, opracować (dokument)",
+"ex": "L'avvocato ha stilato il contratto in due giorni.",
+"exPl": "Prawnik sporządził umowę w dwa dni.",
+"note": "Stilare un contratto, un elenco, un verbale.",
+"type": "v"
+},
+{
+"id": "llav-09",
+"it": "in vigore",
+"pl": "obowiązujący (o przepisach)",
+"ex": "La nuova legge entra in vigore a gennaio.",
+"exPl": "Nowa ustawa wchodzi w życie w styczniu.",
+"note": "Entrare in vigore = wejść w życie; le regole in vigore = obowiązujące przepisy.",
+"type": "expr"
+}
+]
+},
+{
+"id": "lpio",
+"v": 1,
+"deck": "Gli anni di piombo",
+"n": "Lekcja: gli anni di piombo",
+"words": [
+{
+"id": "lpio-01",
+"it": "pignolo / pignola",
+"pl": "drobiazgowy, czepialski, małostkowy",
+"ex": "Il mio meccanico è pignolo: controlla ogni vite due volte.",
+"exPl": "Mój mechanik jest drobiazgowy: sprawdza każdą śrubkę dwa razy.",
+"note": "Pignoleria = pedanteria, czepialstwo.",
+"type": "adj"
+},
+{
+"id": "lpio-02",
+"it": "nell'ambito di",
+"pl": "w dziedzinie, w ramach",
+"ex": "Nell'ambito del progetto lavoriamo con tre registi.",
+"exPl": "W ramach projektu pracujemy z trzema reżyserami.",
+"note": "",
+"type": "expr"
+},
+{
+"id": "lpio-03",
+"it": "esaurire",
+"pl": "wyczerpać",
+"ex": "I biglietti per il concerto sono esauriti.",
+"exPl": "Bilety na koncert są wyprzedane.",
+"note": "Odmiana z -isc-: esaurisco. „Tutto esaurito” = wszystko wyprzedane. Esaurito też: wyczerpany (o człowieku).",
+"type": "v"
+},
+{
+"id": "lpio-04",
+"it": "il piombo",
+"pl": "ołów",
+"ex": "Oggi si usa solo la benzina senza piombo.",
+"exPl": "Dziś używa się tylko benzyny bezołowiowej.",
+"note": "Gli anni di piombo = lata ołowiu: przemoc polityczna i terroryzm we Włoszech, mniej więcej od końca lat 60. do początku lat 80.",
+"type": "n"
+},
+{
+"id": "lpio-05",
+"it": "essere volto a",
+"pl": "mieć na celu, być nastawionym na",
+"ex": "È una legge volta a proteggere i lavoratori.",
+"exPl": "To ustawa, której celem jest ochrona pracowników.",
+"note": "Volto / volta / volti / volte — zgodnie z rzeczownikiem: un progetto volto a…, una legge volta a…",
+"type": "expr"
+},
+{
+"id": "lpio-06",
+"it": "spingere",
+"pl": "pchać; skłaniać (kogoś do czegoś)",
+"ex": "Abbiamo dovuto spingere la Panda fino al distributore.",
+"exPl": "Musieliśmy pchać Pandę aż do stacji benzynowej.",
+"note": "Spingere qualcuno a fare qualcosa. Imiesłów: spinto; passato remoto: spinsi, spinse.",
+"type": "v"
+},
+{
+"id": "lpio-07",
+"it": "famigerato / famigerata",
+"pl": "osławiony, owiany złą sławą",
+"ex": "Ecco il famigerato traffico di Roma.",
+"exPl": "Oto osławione rzymskie korki.",
+"note": "",
+"type": "adj"
+},
+{
+"id": "lpio-08",
+"it": "la strage",
+"pl": "masakra, rzeź",
+"ex": "La strage di piazza Fontana avvenne il 12 dicembre 1969.",
+"exPl": "Masakra na piazza Fontana wydarzyła się 12 grudnia 1969 roku.",
+"note": "L.mn.: le stragi.",
+"type": "n"
+},
+{
+"id": "lpio-09",
+"it": "l'attentato",
+"pl": "zamach",
+"ex": "L'attentato ha sconvolto tutto il Paese.",
+"exPl": "Zamach wstrząsnął całym krajem.",
+"note": "Compiere un attentato = dokonać zamachu.",
+"type": "n"
+},
+{
+"id": "lpio-10",
+"it": "la speranza",
+"pl": "nadzieja",
+"ex": "Non perdere la speranza: la Panda giusta arriverà!",
+"exPl": "Nie trać nadziei: właściwa Panda się znajdzie!",
+"note": "Sperare = mieć nadzieję; spero che + congiuntivo.",
+"type": "n"
+},
+{
+"id": "lpio-11",
+"it": "il proiettile",
+"pl": "pocisk, kula",
+"ex": "La polizia ha trovato tre proiettili sul posto.",
+"exPl": "Policja znalazła na miejscu trzy pociski.",
+"note": "L.mn.: i proiettili.",
+"type": "n"
+},
+{
+"id": "lpio-12",
+"it": "sparire",
+"pl": "znikać",
+"ex": "Le chiavi sono sparite di nuovo!",
+"exPl": "Klucze znowu zniknęły!",
+"note": "Odmiana z -isc-: sparisco. Czas złożony z essere: è sparito / sparita.",
+"type": "v"
+},
+{
+"id": "lpio-13",
+"it": "vivere alla giornata",
+"pl": "żyć z dnia na dzień",
+"ex": "Da giovane vivevo alla giornata, senza pensare al futuro.",
+"exPl": "Kiedy byłem młody, żyłem z dnia na dzień, nie myśląc o przyszłości.",
+"note": "",
+"type": "expr"
+},
+{
+"id": "lpio-14",
+"it": "la gambizzazione",
+"pl": "postrzał w nogi (metoda zastraszania)",
+"ex": "Negli anni Settanta le Brigate Rosse usavano spesso la gambizzazione.",
+"exPl": "W latach 70. Czerwone Brygady często strzelały ofiarom w nogi.",
+"note": "Gambizzare qualcuno = postrzelić kogoś w nogi.",
+"type": "n"
+}
+]
 }
 ];
 window.LESSON_TEXTS = [
@@ -3485,7 +3763,7 @@ window.EXPL = (function () {
     let tip = "";
     if (t === "cpres") tip = " Wskazówka: congiuntivo presente wielu nieregularnych pochodzi od formy „io” w presente (vado → vada, faccio → faccia, vengo → venga).";
     else if (t === "fut" || t === "cond") tip = " Ten czasownik ma skrócony albo zmieniony temat futuro i condizionale (np. andr-, sar-, avr-, verr-, potr-, vorr-, dovr-) — ten sam w obu czasach.";
-    else if (t === "cimp" || t === "impf") tip = " Temat pochodzi od dawnej formy łacińskiej (fare → face-, dire → dice-, bere → beve-, porre → pone-).";
+    else if (t === "cimp" || t === "impf") tip = " Temat pochodzi od dawnej formy łacińskiej (essere → fo-, fare → face-, dire → dice-, bere → beve-, porre → pone-).";
     else if (t === "pr") tip = " W passato remoto nieregularne są zwykle formy io, lui/lei i loro (np. presi, prese, presero); pozostałe są regularne.";
     return "Forma nieregularna: " + q(real) + (reg && lev(reg, real) <= 2 ? " (częsty błąd: " + q(reg) + ")" : "") + " — trzeba ją zapamiętać." + tip;
   }
@@ -3677,7 +3955,10 @@ window.EXPL = (function () {
       if (x.neg && x.p === 1 && x.t === "imp") P.push("Zakaz dla „tu” to <b>non + bezokolicznik</b>: " + q("non " + x.inf) + ".");
       else { const h = how(x.inf, x.t, x.p, x.g); if (h) P.push(h); }
       if (x.subj && x.g && COMPOUND.includes(x.t) && (conj(x.inf) || {}).aux === "e") P.push("Podmiot: " + subjOf(x.subj) + " → końcówka imiesłowu " + (x.g === "f" ? (x.p < 3 ? "-a" : "-e") : (x.p < 3 ? "-o" : "-i")) + ".");
+    } else if (x.kind === "real" || x.kind === "sitmc" || x.kind === "fixerr") {
+      if (x.why) P.push(x.why);
     } else if (x.kind === "ipo") {
+      if (x.sig) P.push("<b>Sygnał w sytuacji:</b> " + x.sig + ".");
       P.push("<b>Krok 1 — typ:</b> " + TYPEWHY[x.type] + ".");
       (x.slots || []).forEach((s, k) => { const role = s.role === "cond" ? "Krok 2 — warunek (po „se”)" : "Krok 3 — skutek"; const t0 = String(s.t).split("|"); const ans = it.a && it.a[k] ? String(it.a[k]).split("|")[0] : formOf(s.inf, t0[0], s.p, s.g); P.push("<b>" + role + ":</b> " + esc(t0.map(t => TN[t]).join(" albo ")) + " → " + q(ans) + ". " + how(s.inf, (lookup(ans).find(i => i.inf === s.inf && t0.includes(i.t)) || { t: t0[0] }).t, s.p, s.g, true)); });
       P.push("Pamiętaj: po „se” nigdy condizionale; w skutku nigdy congiuntivo.");
@@ -3769,10 +4050,12 @@ window.EXPL = (function () {
     return P;
   }
   const SKIP_E = new Set(["ipo", "ipoT", "ipopos", "formrec", "indcong", "ppimpf", "aux", "futcond", "pron", "tchoice", "conc", "trp", "cloze"]);
+  function fillFrame(x, ty) { let n = 0; return x.frame.replace(/___ \(([^)]*)\)/g, () => { const s = x.slots[n]; const t = IPOS[ty][n++]; return formOf(s.inf, t, s.p, s.g) || "?"; }); }
   function whyNot(it) {
     const x = it.x || {};
     if (x.kind === "verb") return contrast(x);
-    if (x.kind === "ipo" && x.slots && x.cmp) return ["I", "II", "III", "M"].filter(t => t !== x.type).map(t => "✗ <b>" + esc(TYPEN[t]) + "</b> (" + TYPEGL[t] + "): <i>" + esc(ipoSentence(x, t)) + "</i>");
+    if (x.kind === "ipo" && x.slots && (x.cmp || x.frame)) return ["I", "II", "III", "M"].filter(t => t !== x.type).map(t => "✗ <b>" + esc(TYPEN[t]) + "</b> (" + TYPEGL[t] + "): <i>" + esc(x.frame ? fillFrame(x, t) : ipoSentence(x, t)) + "</i>");
+    if (x.kind === "cloze" && x.gaps && x.gaps.some(g => g.contra)) return x.gaps.map((g, k) => (g.contra || []).map(([t, r]) => { const f = formOf(g.inf, t, g.p, g.g); return f ? "(" + (k + 1) + ") ✗ <b>" + esc(f) + "</b> (" + esc(TN[t]) + ") — " + r : ""; }).filter(Boolean)).flat();
     if (x.kind === "cloze" && x.gaps) return x.gaps.map((g, k) => g.inf && g.t && !g.noContrast && !g.neg ? contrast({ inf: g.inf, t: g.t, ts: g.ts, p: g.p, g: g.g }).slice(0, 1).map(s => (x.gaps.length > 1 ? "(" + (k + 1) + ") " : "") + s) : []).flat();
     return [];
   }
@@ -3788,6 +4071,17 @@ window.EXPL = (function () {
       if (it.k === "mc") {
         const notes = it.o.map((o, k) => optionNote(o, k, it) + (typeof user === "number" && k === user && k !== it.a ? " <i class=mut>(Twój wybór)</i>" : ""));
         if (notes.some(n => n.includes(" — ") || n.includes(" = "))) html += "<div class=whynot><b>Dlaczego nie inaczej</b><ul><li>" + notes.join("</li><li>") + "</li></ul></div>";
+      } else if (it.k === "build") {
+        const wn = whyNot(it);
+        if (wn.length) html += "<div class=whynot><b>Dlaczego nie inaczej</b><ul><li>" + wn.join("</li><li>") + "</li></ul></div>";
+        const dis = (it.tiles || []).filter(t => !(it.toks || []).includes(t));
+        if (dis.length) html += "<div class=whynot><b>Zbędne klocki</b><ul><li>" + dis.map(t => { const inf = lookup(t); return "✗ <b>" + esc(t) + "</b>" + (inf.length ? " — " + describe(inf.slice(0, 2)) : ""); }).join("</li><li>") + "</li></ul></div>";
+        if (!ok && Array.isArray(user) && user.length) {
+          const d = [];
+          (it.vi || []).forEach((vi, k) => { const u = user[vi], want = it.toks[vi]; if (u && u !== want && x.slots && x.slots[k]) d.push(diagnose(u, want, Object.assign({ why: SLOTWHY[x.type] ? SLOTWHY[x.type][x.slots[k].role] : "" }, x.slots[k])).replace(/Wpisałeś/g, "Wybrałeś")); });
+          if (!d.length) d.push("Formy są dobre, ale klocki stoją w innej kolejności. Poprawnie: <i>" + esc(it.ans) + "</i>");
+          html += "<div class=yours><b>Twoja odpowiedź</b><br><i>" + esc(user.join(" ")) + "</i><br>" + d.join("<br>") + "</div>";
+        }
       } else if (it.k === "fill") {
         const wn = whyNot(it);
         if (wn.length) html += "<div class=whynot><b>Dlaczego nie inaczej</b><ul><li>" + wn.join("</li><li>") + "</li></ul></div>";
@@ -3812,12 +4106,195 @@ window.EXPL = (function () {
 })();
 
 </script>
+<script>/* ipo2.js */
+/* Periodo ipotetico — nowe sposoby ćwiczenia: znaczenie, sytuacje, cztery światy, cztery formy, szukanie błędu, klocki, błyskawica, słabe punkty. */
+window.IPO2 = (function () {
+  const I = window.IPO, V = window.VERBS;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const first = f => String(f).split("|")[0];
+  const TYPES = ["I", "II", "III", "M"];
+  const TYPN = I.TYPN, T = I.T, MARK = I.MARK;
+  const GL = { I: "realny — to może się naprawdę zdarzyć", II: "hipoteza o teraz (albo mało prawdopodobna przyszłość)", III: "przeszłość, której nie zmienisz", M: "przyczyna w przeszłości, skutek teraz" };
+  const TN = { pres: "presente", fut: "futuro", cimp: "congiuntivo imperfetto", ctrp: "congiuntivo trapassato", cond: "condizionale presente", condp: "condizionale passato" };
+  const E = () => window.EXPL;
+  const descr = (form, inf, tset) => { const ex = E(); if (!ex) return ""; let i = ex.lookup(form).filter(z => z.inf === inf); const ts = String(tset).split("|"); if (i.some(z => ts.includes(z.t))) i = i.filter(z => ts.includes(z.t)); return i.length ? ex.describe(i) : ""; };
+  const g0 = sj => I.fem(sj[1]) ? "f" : "";
+  const formsOf = (inf, tset, sj) => I.formsFor(inf, tset, sj[0], I.fem(sj[1]));
+
+  /* ====== 1. Co jest naprawdę? Dwa kroki: warunek i skutek ====== */
+  const REAL = ["to może się jeszcze zdarzyć (realne)", "tak nie jest TERAZ (albo to mało prawdopodobne)", "to się nie stało WTEDY (przeszłość)"];
+  const RW = [
+    "realne są tylko formy typu I: zwykłe presente albo futuro (se ho…, se avrò… · compro…, comprerò…)",
+    "„nie teraz” poznasz po congiuntivo imperfetto w warunku (se avessi, se fossi) albo po condizionale presente w skutku (comprerei, sarei)",
+    "„nie wtedy” poznasz po congiuntivo trapassato w warunku (se avessi avuto, se fossi andato) albo po condizionale passato w skutku (avrei comprato, sarei andato)"
+  ];
+  const CI = { I: 0, II: 1, III: 2, M: 2 }, RI = { I: 0, II: 1, III: 2, M: 1 };
+  function meaning() {
+    const type = pick(["I", "II", "II", "III", "III", "M", "M", "M"]); const x = I.pair(type, Math.random() < 0.5); if (!x) return null;
+    const s = I.itFull(x); const fa = first(x.fa[0]), fb = first(x.fb[0]);
+    const ww = (right) => Object.fromEntries(REAL.map((o, k) => [o, k === right ? "" : RW[k]]));
+    const pl = x.sj[1] === "(io)" ? "<br><span class='small mut'>Po polsku: " + esc(I.plFull(x)) + "</span>" : "";
+    const a = { k: "mc", cat: "ipoM", tag: "krok 1/2: warunek", q: "Co jest naprawdę?<br><i>" + esc(s) + "</i><br><b>Warunek</b> „se … " + esc(fa) + " …”: jak jest naprawdę?", o: REAL.slice(), a: CI[type], e: "", say: s,
+      x: { kind: "real", wrongWhy: ww(CI[type]), why: "W warunku stoi " + "„" + esc(fa) + "” — to " + descr(fa, x.c[0], T[type][0]) + ". Dlatego: " + RW[CI[type]] + "." } };
+    const b = { k: "mc", cat: "ipoM", tag: "krok 2/2: skutek", q: "To samo zdanie:<br><i>" + esc(s) + "</i><br>Warunek: <b>" + REAL[CI[type]] + "</b>.<br><b>Skutek</b> „" + esc(fb) + " …”: jak jest naprawdę?", o: REAL.slice(), a: RI[type], e: "", say: s,
+      x: { kind: "real", wrongWhy: ww(RI[type]), why: "W skutku stoi „" + esc(fb) + "” — to " + descr(fb, x.r[0], T[type][1]) + ". Dlatego: " + RW[RI[type]] + ".<br><b>Warunek: " + REAL[CI[type]] + " + skutek: " + REAL[RI[type]] + " → " + TYPN[type] + "</b> (" + GL[type] + ")." + pl } };
+    return [a, b];
+  }
+
+  /* ====== 2. Sytuacja → zdanie (24 sytuacje z życia) ====== */
+  const SIT = [
+    { t: "I", pl: "Jutro możesz mieć wolne. Mówisz koledze, co zrobisz, jeśli szef się zgodzi.", q: "Se il capo ___ (dire) di sì, domani ___ (andare) a vedere la Panda.", a: ["dice|dirà", "vado|andrò"], c: ["dire", 2], r: ["andare", 0], sj: "il capo", sig: "„jeśli szef się zgodzi” — to może się naprawdę zdarzyć" },
+    { t: "I", pl: "Sprzedawca obiecał, że może dziś odpisze. Planujesz wyjazd.", q: "Se il venditore ___ (rispondere) oggi, ___ (partire) domani mattina.", a: ["risponde|risponderà", "parto|partirò"], c: ["rispondere", 2], r: ["partire", 0], sj: "il venditore", sig: "„może odpisze” — realna możliwość" },
+    { t: "I", pl: "Prognoza mówi, że w sobotę może padać. Mówisz, co wtedy zrobisz.", q: "Se sabato ___ (piovere), ___ (restare) a casa.", a: ["piove|pioverà", "resto|resterò"], c: ["piovere", 2], r: ["restare", 0], sj: "", sig: "„może padać” — realna możliwość w przyszłości" },
+    { t: "I", pl: "Koleżanka pyta, czy pojedziesz z nią do Bolonii. To zależy od tego, czy skończysz pracę.", q: "Se ___ (finire) il lavoro in tempo, ___ (venire) con te a Bologna.", a: ["finisco|finirò", "vengo|verrò"], c: ["finire", 0], r: ["venire", 0], sj: "", sig: "„czy skończysz pracę” — to realne, zależy od ciebie" },
+    { t: "I", pl: "Mówisz mechanikowi, co zrobisz, jeśli naprawa okaże się za droga.", q: "Se la riparazione ___ (costare) troppo, ___ (cercare) un'altra Panda.", a: ["costa|costerà", "cerco|cercherò"], c: ["costare", 2], r: ["cercare", 0], sj: "la riparazione", sig: "„jeśli okaże się za droga” — realna możliwość" },
+    { t: "I", pl: "Kolega jedzie jutro do Włoch. Prosisz go o przysługę.", q: "Se ___ (vedere) una Panda rossa, ___ (fare) una foto per me!", a: ["vedi|vedrai", "fai|fa'|farai"], c: ["vedere", 1], r: ["fare", 1], sj: "", sig: "realna sytuacja w przyszłości; w skutku typu I może stać nawet polecenie (fai!)" },
+    { t: "II", pl: "Nie masz teraz pieniędzy na Pandę 4x4. Marzysz na głos.", q: "Se ___ (avere) i soldi, ___ (comprare) subito una 4x4.", a: ["avessi", "comprerei"], c: ["avere", 0], r: ["comprare", 0], sj: "", sig: "„nie masz teraz pieniędzy” — marzenie o teraz, nierealne" },
+    { t: "II", pl: "Kolega ciągle się spóźnia. Mówisz mu, co byś zrobił na jego miejscu.", q: "Se ___ (essere) in te, ___ (uscire) di casa prima.", a: ["fossi", "uscirei"], c: ["essere", 0], r: ["uscire", 0], sj: "", sig: "„na jego miejscu” — nie jesteś nim, więc to hipoteza (se fossi in te = gdybym był tobą)" },
+    { t: "II", pl: "Mieszkasz w Polsce, nie we Włoszech. Wyobrażasz sobie inne życie.", q: "Se ___ (vivere) in Italia, ___ (parlare) italiano tutti i giorni.", a: ["vivessi", "parlerei"], c: ["vivere", 0], r: ["parlare", 0], sj: "", sig: "„nie mieszkasz we Włoszech” — hipoteza o teraźniejszości" },
+    { t: "II", pl: "Pytasz kolegę o coś mało prawdopodobnego: wygraną na loterii.", q: "Se ___ (vincere) alla lotteria, ___ (smettere) di lavorare?", a: ["vincessi", "smetteresti"], c: ["vincere", 1], r: ["smettere", 1], sj: "", sig: "wygrana jest mało prawdopodobna — typ II służy też do takich hipotez o przyszłości" },
+    { t: "II", pl: "Nie możesz teraz wybrać, gdzie mieszkasz. Marzysz.", q: "Se ___ (potere) scegliere, ___ (vivere) al mare.", a: ["potessi", "vivrei"], c: ["potere", 0], r: ["vivere", 0], sj: "", sig: "„nie możesz teraz wybrać” — hipoteza o teraz" },
+    { t: "II", pl: "Twój włoski nie jest jeszcze dość dobry, żeby się targować. Wyobrażasz sobie rozmowę ze sprzedawcą.", q: "Se ___ (parlare) meglio l'italiano, ___ (trattare) sul prezzo.", a: ["parlassi", "tratterei"], c: ["parlare", 0], r: ["trattare", 0], sj: "", sig: "„nie jest jeszcze dość dobry” — teraz tak nie jest" },
+    { t: "III", pl: "Wczoraj zaspałeś i uciekł ci pociąg do Bolonii.", q: "Se ___ (svegliarsi) prima, ___ (prendere) il treno.", a: ["mi fossi svegliato|mi fossi svegliata", "avrei preso"], c: ["svegliarsi", 0], r: ["prendere", 0], sj: "", sig: "„wczoraj zaspałeś” — przeszłość, której nie zmienisz, i skutek też był wczoraj" },
+    { t: "III", pl: "Zadzwoniłeś za późno i sprzedawca sprzedał Pandę komuś innemu.", q: "Se ___ (chiamare) prima, ___ (comprare) io quella Panda.", a: ["avessi chiamato", "avrei comprato"], c: ["chiamare", 0], r: ["comprare", 0], sj: "", sig: "sprzedaż już się odbyła — warunek i skutek są w przeszłości" },
+    { t: "III", pl: "W zeszłym tygodniu Marco nie przyszedł na koncert, bo nic o nim nie wiedział.", q: "Se Marco ___ (sapere) del concerto, ___ (venire).", a: ["avesse saputo", "sarebbe venuto"], c: ["sapere", 2], r: ["venire", 2], sj: "Marco", sig: "koncert już się odbył — obie części w przeszłości" },
+    { t: "III", pl: "Anna się nie przygotowała i oblała egzamin.", q: "Se Anna ___ (studiare) di più, ___ (superare) l'esame.", a: ["avesse studiato", "avrebbe superato"], c: ["studiare", 2], r: ["superare", 2], sj: "Anna", sig: "egzamin już był — przeszłość, której nie zmienisz" },
+    { t: "III", pl: "W zeszłym roku nie pojechaliście na wakacje, bo wyjazd był za drogi.", q: "Se il viaggio ___ (costare) meno, ___ (partire) anche noi.", a: ["fosse costato", "saremmo partiti|saremmo partite"], c: ["costare", 2], r: ["partire", 3], sj: "il viaggio", sig: "„w zeszłym roku” — wszystko dzieje się w przeszłości" },
+    { t: "III", pl: "Wczoraj nie sprawdziłeś prognozy i zmokłeś do suchej nitki.", q: "Se ___ (guardare) le previsioni, ___ (prendere) l'ombrello.", a: ["avessi guardato", "avrei preso"], c: ["guardare", 0], r: ["prendere", 0], sj: "", sig: "„wczoraj” — przeszłość; wzięcie parasola też dotyczy wczoraj" },
+    { t: "M", pl: "W zeszłym roku nie odłożyłeś pieniędzy. Dlatego teraz nie możesz kupić Pandy.", q: "Se l'anno scorso ___ (risparmiare) di più, adesso ___ (potere) comprare la Panda.", a: ["avessi risparmiato", "potrei"], c: ["risparmiare", 0], r: ["potere", 0], sj: "", sig: "przyczyna w przeszłości („w zeszłym roku”), skutek teraz („teraz nie możesz”)" },
+    { t: "M", pl: "Jako dziecko nie uczyłeś się włoskiego. Teraz nie mówisz płynnie.", q: "Se da bambino ___ (studiare) l'italiano, adesso lo ___ (parlare) benissimo.", a: ["avessi studiato", "parlerei"], c: ["studiare", 0], r: ["parlare", 0], sj: "", sig: "„jako dziecko” → warunek w przeszłości; „teraz” → skutek dziś" },
+    { t: "M", pl: "Wczoraj poszedłeś spać o trzeciej w nocy. Teraz jesteś zmęczony.", q: "Se ieri ___ (andare) a letto prima, oggi ___ (essere) più riposato.", a: ["fossi andato|fossi andata", "sarei"], c: ["andare", 0], r: ["essere", 0], sj: "", sig: "„wczoraj” → warunek w przeszłości; „teraz jesteś zmęczony” → skutek dziś" },
+    { t: "M", pl: "Marco nie kupił biletów w zeszłym tygodniu. Teraz siedzi w domu zamiast na koncercie.", q: "Se Marco ___ (comprare) i biglietti la settimana scorsa, adesso ___ (essere) al concerto.", a: ["avesse comprato", "sarebbe"], c: ["comprare", 2], r: ["essere", 2], sj: "Marco", sig: "zakup biletów (przeszłość) → koncert teraz" },
+    { t: "M", pl: "Twoi przyjaciele nie przeprowadzili się do Włoch. Teraz tego żałują.", q: "Se i miei amici ___ (trasferirsi) in Italia, adesso ___ (vivere) al mare.", a: ["si fossero trasferiti|si fossero trasferite", "vivrebbero"], c: ["trasferirsi", 5], r: ["vivere", 5], sj: "i miei amici", sig: "decyzja z przeszłości → życie teraz" },
+    { t: "M", pl: "Nie zrobiłeś przeglądu przed wyjazdem. Teraz stoisz na poboczu z zepsutą Pandą.", q: "Se ___ (fare) il tagliando prima di partire, adesso ___ (essere) già a Bologna.", a: ["avessi fatto", "sarei"], c: ["fare", 0], r: ["essere", 0], sj: "", sig: "przegląd (przeszłość) → gdzie jesteś teraz" }
+  ];
+  const sitX = s => { const g = s.sj === "Anna" ? "f" : ""; return { kind: "ipo", type: s.t, sig: s.sig, frame: s.q, subj: s.sj, cmp: ["", ""], slots: [{ role: "cond", inf: s.c[0], t: T[s.t][0], p: s.c[1], g, subj: s.sj }, { role: "res", inf: s.r[0], t: T[s.t][1], p: s.r[1], g, subj: s.sj }] }; };
+  const formFor = (inf, t, p, g) => { const ex = E(); return ex ? ex.formOf(inf, t.split("|")[t === "pres|fut" ? 1 : 0], p, g) : ""; };
+  function sitFill(s) {
+    s = s || pick(SIT);
+    let n = 0; const full = s.q.replace(/___ \([^)]*\)/g, () => first(s.a[n++]));
+    return { k: "fill", cat: "ipoS", q: "<span class='small mut'>Sytuacja:</span> " + esc(s.pl) + "<br>" + esc(s.q), a: s.a.slice(), e: "", say: full, x: sitX(s) };
+  }
+  function sitMc(s) {
+    s = s || pick(SIT); const g = s.sj === "Anna" ? "f" : "";
+    const opts = TYPES.map(ty => { let n = 0; return s.q.replace(/___ \(([a-zàèéìòù]+)\)/g, () => { const slot = n++ === 0 ? s.c : s.r; const t = T[ty][n - 1]; if (ty === s.t) return first(s.a[n - 1]); const f = formFor(slot[0], t, slot[1], g); return f || "?"; }); });
+    if (new Set(opts).size < 4) return sitFill(s);
+    const ww = {}; TYPES.forEach((ty, i) => { ww[opts[i]] = ty === s.t ? "" : "to " + TYPN[ty] + " (" + GL[ty] + ") — a w tej sytuacji: " + s.sig; });
+    return { k: "mc", cat: "ipoS", q: "<span class='small mut'>Sytuacja:</span> " + esc(s.pl) + "<br><b>Które zdanie pasuje?</b>", o: opts.map(esc), a: TYPES.indexOf(s.t), e: "", say: opts[TYPES.indexOf(s.t)], x: { kind: "sitmc", wrongWhy: ww, why: "Sygnał w sytuacji: " + s.sig + " → <b>" + TYPN[s.t] + "</b>.<br>" + (E() ? E().TYPEWHY[s.t] : "") + "." } };
+  }
+  const situation = () => Math.random() < 0.55 ? sitFill() : sitMc();
+
+  /* ====== 3. Jedno zdanie — cztery światy ====== */
+  function chain() {
+    const c = pick(I.C.filter(z => z[2])), r = pick(I.R.filter(z => z[0] !== c[0])); const sj = Math.random() < 0.6 ? [0, "(io)"] : pick(I.SUBJ);
+    return TYPES.map((type, k) => {
+      const x = { c, r, sj, type, fa: formsOf(c[0], T[type][0], sj), fb: formsOf(r[0], T[type][1], sj) };
+      const pl = sj[1] === "(io)" ? "<br><span class='small mut'>Po polsku: " + esc(I.plFull(x)) + "</span>" : "";
+      return { k: "fill", cat: "ipoC", tag: "świat " + (k + 1) + "/4", q: "<b>Świat " + (k + 1) + "/4 — " + TYPN[type] + "</b>: " + GL[type] + pl + "<br>" + esc(I.itFrame(x)), a: [x.fa.join("|"), x.fb.join("|")], e: "", say: I.itFull(x), x: I.ipoX(x) };
+    });
+  }
+
+  /* ====== 4. Cztery formy gdybania (tabelka) ====== */
+  const FV = () => [...new Set(I.C.map(z => z[0]).concat(I.R.map(z => z[0])).concat(["andare", "venire", "fare", "potere", "volere", "dovere", "vedere", "prendere", "uscire", "rimanere", "sapere", "dire", "bere", "vivere", "stare", "partire", "tornare", "scrivere", "leggere", "mettere"]))];
+  const CONTRA4 = {
+    cimp: [["cond", "condizionale nigdy nie stoi po „se”"], ["ctrp", "congiuntivo trapassato to warunek typu III i misto (przeszłość)"]],
+    ctrp: [["cimp", "congiuntivo imperfetto to warunek typu II (teraz)"], ["condp", "po „se” nie stoi condizionale, także w czasie przeszłym"]],
+    cond: [["fut", "futuro to skutek typu I (realny)"], ["condp", "condizionale passato to skutek typu III (przeszłość)"]],
+    condp: [["cond", "condizionale presente to skutek typu II i misto (teraz)"], ["ctrp", "w skutku nie stawiamy congiuntivo"]]
+  };
+  function forms4() {
+    const inf = pick(FV()); const p = pick([0, 0, 1, 2, 3, 5]); const c = V.conj(inf);
+    const PL = ["io", "tu", "lui", "noi", "voi", "loro"];
+    const ts = ["cimp", "ctrp", "cond", "condp"];
+    const fs = ts.map(t => I.formsFor(inf, t, p, false));
+    if (fs.some(f => !f.length)) return null;
+    const lab = ["Warunek typu II: se", "Warunek typu III i misto: se", "Skutek typu II i misto:", "Skutek typu III:"];
+    const why = ["typ II: po „se” stoi congiuntivo imperfetto", "typ III i misto: po „se” stoi congiuntivo trapassato (avessi/fossi + imiesłów)", "typ II i misto: skutek w condizionale presente", "typ III: skutek w condizionale passato, czyli condizionale composto (avrei/sarei + imiesłów)"];
+    return { k: "fill", cat: "ipoF", q: "<b>Cztery formy gdybania</b>: <span class=w>" + esc(inf) + "</span>, " + PL[p] + (c.refl ? " <span class=mut>(z zaimkiem)</span>" : "") + "<br>" + lab.map(l => esc(l) + " ___").join("<br>"), a: fs.map(f => f.join("|")), e: "", say: fs.map(f => f[0]).join(", "), hint: "Te cztery formy to cały „silnik” gdybania. Wpisz je bez podpowiedzi, aż wejdą w krew.", x: { kind: "cloze", gaps: ts.map((t, k) => ({ kind: "v", inf, t, p, g: "", why: why[k], contra: CONTRA4[t] })) } };
+  }
+
+  /* ====== 5. Znajdź błąd ====== */
+  const OPT_E = ["Błąd w warunku (po „se”)", "Błąd w skutku", "Zdanie jest poprawne"];
+  function errHunt() {
+    for (let k = 0; k < 20; k++) {
+      const type = pick(["I", "II", "II", "III", "III", "M", "M"]); const x = I.pair(type); if (!x) continue;
+      const p = x.sj[0], fem = I.fem(x.sj[1]);
+      const fa = first(x.fa[0]), fb = first(x.fb[0]);
+      const wrongC = { I: ["cond"], II: ["cond", "fut"], III: ["cond", "condp", "cimp"], M: ["cond", "condp", "cimp"] }[type];
+      const wrongR = { I: ["cimp"], II: ["fut", "cimp"], III: ["cimp", "fut"], M: ["cimp", "fut"] }[type];
+      const mode = pick(["none", "c", "c", "r", "r"]);
+      let A = fa, B = fb, bad = null, slot = null, side = 2;
+      if (mode === "c") { const t = pick(wrongC); const f = first(I.formsFor(x.c[0], t, p, fem)[0] || ""); if (!f || f === fa) continue; A = f; bad = [f, t, x.c[0], T[type][0]]; side = 0; }
+      if (mode === "r") { const t = pick(wrongR); const f = first(I.formsFor(x.r[0], t, p, fem)[0] || ""); if (!f || f === fb) continue; B = f; bad = [f, t, x.r[0], T[type][1]]; side = 1; }
+      const sj = x.sj[1].replace(/[()]/g, "");
+      const s = ("Se " + MARK[type][0] + sj + " " + A + " " + x.c[1] + ", " + MARK[type][1] + B + " " + x.r[1] + ".").replace(/\s+/g, " ");
+      const good = I.itFull(x);
+      const ww = {}; OPT_E.forEach((o, i) => { ww[o] = i === side ? "" : i === 2 ? "zdanie ma błąd — zobacz wyjaśnienie" : side === 2 ? "tu wszystko jest w porządku" : "ta część jest dobra"; });
+      let why;
+      if (side === 2) why = "Zdanie jest poprawne: " + TYPN[type] + " — " + (E() ? E().TYPEWHY[type] : GL[type]) + ".";
+      else why = "Błędna forma: „" + esc(bad[0]) + "” — to " + descr(bad[0], bad[2], bad[1]) + ". " + (side === 0 && /cond/.test(bad[1]) ? "Po „se” <b>nigdy</b> nie stawiamy condizionale. " : side === 1 && bad[1] === "cimp" ? "W skutku nie stawiamy congiuntivo. " : "") + "W tym zdaniu (" + TYPN[type] + ") w " + (side === 0 ? "warunku" : "skutku") + " potrzebny jest " + bad[3].split("|").map(t => TN[t]).join(" albo ") + ".<br>Poprawnie: <i>" + esc(good) + "</i>";
+      return { k: "mc", cat: "ipoE", q: "Czy w tym zdaniu jest błąd? Gdzie?<br><i>" + esc(s) + "</i>", o: OPT_E.slice(), a: side, e: "", say: good, x: { kind: "fixerr", wrongWhy: ww, why } };
+    }
+    return null;
+  }
+
+  /* ====== 6. Ułóż zdanie z klocków ====== */
+  function build() {
+    for (let k = 0; k < 20; k++) {
+      const type = pick(TYPES); const x = I.pair(type, true); if (!x) continue;
+      const fa = first(type === "I" ? x.fa[x.fa.length - 1] : x.fa[0]), fb = first(type === "I" ? x.fb[x.fb.length - 1] : x.fb[0]);
+      const toks = ["Se"].concat(MARK[type][0] ? [MARK[type][0].trim()] : []).concat([fa, x.c[1] + ","]).concat(MARK[type][1] ? [MARK[type][1].trim()] : []).concat([fb, x.r[1] + "."]);
+      const dC = shuf(["cond", "condp", "cimp", "ctrp", "fut"].filter(t => !T[type][0].split("|").includes(t))).map(t => first(I.formsFor(x.c[0], t, 0, false)[0] || "")).filter(f => f && !toks.includes(f));
+      const dR = shuf(["cimp", "cond", "condp", "fut"].filter(t => !T[type][1].split("|").includes(t))).map(t => first(I.formsFor(x.r[0], t, 0, false)[0] || "")).filter(f => f && !toks.includes(f));
+      if (!dC.length || !dR.length) continue;
+      const tiles = toks.concat([dC[0], dR[0]]);
+      return { k: "build", cat: "ipoB", q: "Ułóż zdanie po włosku z klocków (dwa klocki są zbędne):<br><b>" + esc(I.plFull(x)) + "</b>", tiles, toks, ans: toks.join(" "), a: [fa, fb], vi: [toks.indexOf(fa), toks.indexOf(fb)], e: "", say: I.itFull(x), x: I.ipoX(x) };
+    }
+    return null;
+  }
+
+  /* ====== 7. Błyskawica i słabe punkty ====== */
+  const flash = () => Math.random() < 0.6 ? I.L[5].f() : sitMc();
+  const GENS = { ipoM: meaning, ipoS: situation, ipoC: chain, ipoF: forms4, ipoE: errHunt, ipoB: build };
+  function weak(stat) {
+    const cats = Object.keys(GENS).concat(I.levels.map(k => "ipoL" + k));
+    const w = cats.map(c => { const a = (stat || {})[c]; const acc = a && a[1] >= 5 ? a[0] / a[1] : 0.5; return Math.max(0.05, 1 - acc) + 0.1; });
+    let r = Math.random() * w.reduce((s, v) => s + v, 0); let i = 0; while (r > w[i] && i < w.length - 1) { r -= w[i]; i++; }
+    const c = cats[i]; return GENS[c] ? GENS[c]() : I.L[+c.slice(4)].f();
+  }
+  function many(fn, n) { const out = []; let g = 0; while (out.length < n && g++ < n * 6) { const x = fn(); if (x) [].concat(x).forEach(z => out.push(z)); } return out; }
+  const single = () => { const r = pick([meaning, situation, situation, forms4, errHunt, build])(); return Array.isArray(r) ? r[0] : r; };
+
+  const CHEAT = `
+<div class=note><b>Dwa pytania zamiast czterech typów.</b> 1) <b>Kiedy</b> jest warunek, a kiedy skutek? 2) Czy to <b>realne</b>? Typ wychodzi sam.</div>
+<div class=tlrow><b>Typ I — realny</b><div class=tl><span>wtedy</span><span class=on>teraz: W + S</span><span class=on>potem: W + S</span></div><i>Se avrò tempo, comprerò la Panda.</i> — może się zdarzyć</div>
+<div class=tlrow><b>Typ II — hipoteza</b><div class=tl><span>wtedy</span><span class=on>teraz: W + S</span><span class=on>potem: W + S</span></div><i>Se avessi tempo, comprerei la Panda.</i> — ale nie mam czasu (albo to mało realne)</div>
+<div class=tlrow><b>Typ III — żal</b><div class=tl><span class=on>wtedy: W + S</span><span>teraz</span><span>potem</span></div><i>Se avessi avuto tempo, avrei comprato la Panda.</i> — nie miałem i nie kupiłem</div>
+<div class=tlrow><b>Misto — wtedy → teraz</b><div class=tl><span class=on>wtedy: W</span><span class=on>teraz: S</span><span>potem</span></div><i>Se avessi avuto tempo, adesso avrei la Panda.</i> — nie miałem, więc teraz nie mam</div>
+<p class=small>W = warunek (po „se”), S = skutek. Typy I i II leżą w tym samym miejscu na osi — różni je tylko to, czy to realne.</p>
+<h3>Rymowanki do zapamiętania</h3>
+<ol>
+<li><b>„Po SE nigdy -REI.”</b> Po „se” nigdy nie stoi condizionale: <s>se avrei</s> → se avessi.</li>
+<li><b>„-SSI idzie z -REI.”</b> Typ II: se avess<b>i</b> → comprer<b>ei</b>.</li>
+<li><b>„AVESSI z AVREI.”</b> Typ III: obie części złożone — se <b>avessi</b> avuto → <b>avrei</b> comprato.</li>
+<li><b>„Głowa z trójki, ogon z dwójki.”</b> Misto: warunek jak w III (se avessi avuto), skutek jak w II (adesso comprerei).</li>
+<li><b>Trójka i misto zaczynają się tak samo.</b> O typie decyduje skutek: wtedy (avrei comprato) czy teraz (adesso comprerei)?</li>
+<li><b>Jedynka jest zwyczajna.</b> Żadnego congiuntivo ani condizionale: se ho / se avrò → compro / comprerò.</li>
+<li><b>Polski klucz:</b> „jeśli” → I · „gdyby” o teraz → II · „gdyby wtedy…, (wtedy) by…” → III · „gdyby wtedy…, teraz by…” → misto.</li>
+<li><b>Condizionale composto</b> to to samo co condizionale passato: avrei fatto, sarei andato. Stoi w skutku typu III.</li></ol>`;
+
+  return { meaning, situation, sitFill, sitMc, chain, forms4, errHunt, build, flash, weak, many, single, GENS, SIT, CHEAT, REAL };
+})();
+
+</script>
 <script>/* app.js */
 {
 /* ====== narzędzia ====== */
 const $ = s => document.querySelector(s);
 const V = window.VERBS, G = window.GRAMMAR, P = window.PANDA, GEN = window.GEN, DK = window.DECKS || [], CONN = window.CONN, IPO = window.IPO;
-const TC = window.TC, READ = window.READ, EXPL = window.EXPL, LESSONS = window.LESSONS || [], LESSON_TEXTS = window.LESSON_TEXTS || [];
+const IPO2 = window.IPO2, TC = window.TC, READ = window.READ, EXPL = window.EXPL, LESSONS = window.LESSONS || [], LESSON_TEXTS = window.LESSON_TEXTS || [];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const DAY = 864e5, now = () => Date.now();
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -4157,7 +4634,7 @@ function startSession(title, items, back, empty, opt) {
   items = items.filter(Boolean); opt = opt || {};
   if (!items.length) { toast(empty || "Brak zadań do zrobienia w tym wyborze."); return; }
   clearInterval(tick);
-  SES = { title, items, i: 0, ok: 0, wrong: [], back: back || "#start", done: false, end: false, built: "", mult: opt.mult || 1, more: opt.more || null, sprint: opt.sprint || 0, xp0: xpToday() };
+  SES = { title, items, i: 0, ok: 0, wrong: [], back: back || "#start", done: false, end: false, built: "", mult: opt.mult || 1, more: opt.more || null, sprint: opt.sprint || 0, bestKey: opt.bestKey || "sprint", xp0: xpToday() };
   if (SES.sprint) { SES.deadline = now() + SES.sprint * 1000; tick = setInterval(() => { if (!SES || SES.end || !SES.deadline) { clearInterval(tick); return; } const left = Math.max(0, Math.ceil((SES.deadline - now()) / 1000)); const el = $("#tleft"); if (el && (!S.misc.eink || left % 5 === 0 || left <= 5)) el.textContent = left + " s"; if (left <= 0) { clearInterval(tick); SES.end = true; if (location.hash === "#trening") renderEnd(); } }, 1000); }
   if (location.hash === "#trening") renderSession(); else location.hash = "trening";
 }
@@ -4166,7 +4643,7 @@ function renderSession() {
   const v = $("#view");
   if (!SES) { v.innerHTML = "<h1>Trening</h1><p>Nie masz rozpoczętego treningu.</p><a class='btn pri' href='#start'>Na start</a>"; return; }
   if (SES.end) return renderEnd();
-  const it = cur(); SES.done = false; SES.built = "";
+  const it = cur(); SES.done = false; SES.built = ""; SES.bw = []; SES.used = [];
   const n = SES.items.length;
   let body = "";
   if (it.k === "mc") body = (it.pre || "") + "<p class=q>" + it.q + "</p><div class=opts>" + it.o.map((o, k) => "<button class=opt data-o='" + k + "'><span class=key>" + "abcd"[k] + ")</span> " + o + "</button>").join("") + "</div>";
@@ -4180,6 +4657,9 @@ function renderSession() {
   }
   else if (it.k === "anag") {
     body = "<p class=q>" + it.q + "</p><div class=built id=built>&nbsp;</div><div class=letters>" + shuf(it.ans.split("").map((c, k) => [c, k])).map(([c, k]) => "<button class=opt data-l='" + k + "'>" + esc(c) + "</button>").join("") + "</div><div class=row><button class='btn' data-undo>Cofnij</button><button class='btn pri' data-check>Sprawdź</button><button class='btn' data-giveup>Nie wiem</button></div>";
+  }
+  else if (it.k === "build") {
+    body = (it.pre || "") + "<p class=q>" + it.q + "</p><div class='built bwords' id=built>&nbsp;</div><div class='letters chunks'>" + shuf(it.tiles.map((c, k) => [c, k])).map(([c, k]) => "<button class=opt data-w='" + k + "'>" + esc(c) + "</button>").join("") + "</div><div class=row><button class='btn' data-undo>Cofnij</button><button class='btn pri' data-check>Sprawdź</button><button class='btn' data-giveup>Nie wiem</button></div>";
   }
   else if (it.k === "flash") {
     const s = srsGet(it.ref); const prod = s && s.b >= 2 && it.word.pl;
@@ -4266,23 +4746,30 @@ function check(giveup) {
   } else if (it.k === "anag") {
     const ok = giveup ? 0 : (norm(SES.built) === norm(it.ans) ? 2 : 0);
     feedback(ok, "Poprawnie: " + esc(it.ans), it, giveup ? null : SES.built);
+  } else if (it.k === "build") {
+    const u = SES.bw || [];
+    const same = u.length === it.toks.length && [...u].sort().join("\u0001") === [...it.toks].sort().join("\u0001");
+    const ia = u.indexOf(it.toks[it.vi[0]]), ib = u.indexOf(it.toks[it.vi[1]]);
+    const ok = giveup ? 0 : norm(u.join(" ")) === norm(it.ans) ? 2 : (same && u[0] === "Se" && ia >= 0 && ia < ib ? 2 : 0);
+    document.querySelectorAll("#card .chunks .opt").forEach(b => { b.disabled = true; });
+    feedback(ok, "Poprawnie: <i>" + esc(it.ans) + "</i>", it, giveup ? null : u.join(" "), giveup ? null : u.slice());
   }
 }
 function renderEnd() {
   const v = $("#view"); const n = SES.items.length;
   clearInterval(tick);
   const done = SES.done ? SES.i + 1 : SES.i; let rec = "";
-  if (SES.sprint && !SES.recorded) { SES.recorded = 1; const b = S.misc.best.sprint || 0; if (SES.ok > b) { S.misc.best.sprint = SES.ok; saveState("misc"); rec = "<p class=answer>Nowy rekord sprintu!</p>"; } }
+  if (SES.sprint && !SES.recorded) { SES.recorded = 1; const bk = SES.bestKey || "sprint"; const b = S.misc.best[bk] || 0; if (SES.ok > b) { S.misc.best[bk] = SES.ok; saveState("misc"); rec = "<p class=answer>Nowy rekord" + (bk === "sprint" ? " sprintu" : "") + "!</p>"; } }
   if (OFFLINE && GIST.token && !SES.synced) { SES.synced = 1; clearTimeout(syncT); gistSync(true); }
   v.innerHTML = "<h1>Koniec treningu</h1><p class=q><b>" + SES.ok + " / " + (SES.sprint || SES.more ? done : n) + "</b> dobrze · <b>+" + (xpToday() - SES.xp0) + "</b> pkt</p>" + rec + "<p class=mut>Dziś " + xpToday() + " / " + S.misc.goal + " pkt · seria " + pl3(streak(), "dzień", "dni", "dni") + "</p>"
-    + (SES.wrong.length ? "<h2>Do poprawy</h2><table>" + SES.wrong.map(it => "<tr><td>" + (it.k === "flash" ? esc(it.word.it) : it.q.replace(/<br>/g, " ")) + "</td><td><b>" + (it.k === "mc" ? it.o[it.a] : it.k === "flash" ? esc(it.word.pl) : it.k === "anag" ? esc(it.ans) : it.a.map(a => esc(firstAlt(a))).join(" · ")) + "</b></td></tr>").join("") + "</table>" : "<p>Bez błędów. Brawo!</p>")
+    + (SES.wrong.length ? "<h2>Do poprawy</h2><table>" + SES.wrong.map(it => "<tr><td>" + (it.k === "flash" ? esc(it.word.it) : it.q.replace(/<br>/g, " ")) + "</td><td><b>" + (it.k === "mc" ? it.o[it.a] : it.k === "flash" ? esc(it.word.pl) : it.k === "anag" || it.k === "build" ? esc(it.ans) : it.a.map(a => esc(firstAlt(a))).join(" · ")) + "</b></td></tr>").join("") + "</table>" : "<p>Bez błędów. Brawo!</p>")
     + "<div class=row>" + (SES.wrong.length ? "<button class='btn pri' data-redo>Powtórz błędne</button>" : "") + "<a class=btn href='" + SES.back + "'>Wróć</a><a class=btn href='#start'>Start</a></div>";
 }
 async function explainWhy() {
   const it = cur(); const box = $("#why"); if (!box || !SAMPLE) return;
   box.innerHTML = "<p class=mut>Claude myśli…</p>";
   const strip = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  const correct = it.k === "mc" ? it.o[it.a] : it.k === "anag" ? it.ans : it.a.map(firstAlt).join(" / ");
+  const correct = it.k === "mc" ? it.o[it.a] : it.k === "anag" || it.k === "build" ? it.ans : it.a.map(firstAlt).join(" / ");
   const user = it.k === "mc" ? it.o[SES.lastAns] : SES.lastAns;
   try {
     const r = await SAMPLE("Jesteś nauczycielem włoskiego dla Polaka na poziomie B1. Zadanie: " + strip(it.q) + "\nOdpowiedź ucznia: " + strip(user) + "\nPoprawna odpowiedź: " + strip(correct) + "\nWyjaśnij po polsku w 2–4 krótkich zdaniach, dlaczego poprawna odpowiedź jest poprawna i na czym polega błąd ucznia. Podaj jeden dodatkowy krótki przykład po włosku z tłumaczeniem. Bez wstępów.", { modelTier: "quick" });
@@ -4326,6 +4813,8 @@ document.addEventListener("click", ev => {
     if (t.dataset.say) { speak(t.dataset.say === "1" && it.listen ? it.listen : it.say || (it.word && it.word.it)); return; }
     if (t.hasAttribute("data-why")) { t.disabled = true; explainWhy(); return; }
     if (t.dataset.l != null && it.k === "anag" && !SES.done) { if (t.disabled) return; t.disabled = true; t.classList.add("sel"); SES.built += it.ans[+t.dataset.l]; SES.used = (SES.used || []).concat(t); const bt = $("#built"); bt.textContent = SES.built; bt.classList.remove("pop"); void bt.offsetWidth; bt.classList.add("pop"); return; }
+    if (t.dataset.w != null && it.k === "build" && !SES.done) { if (t.disabled) return; t.disabled = true; t.classList.add("sel"); SES.bw.push(it.tiles[+t.dataset.w]); SES.used = (SES.used || []).concat(t); const bt = $("#built"); bt.textContent = SES.bw.join(" "); bt.classList.remove("pop"); void bt.offsetWidth; bt.classList.add("pop"); return; }
+    if (t.hasAttribute("data-undo") && !SES.done && it.k === "build") { const u = (SES.used || []).pop(); if (u) { u.disabled = false; u.classList.remove("sel"); SES.bw.pop(); $("#built").innerHTML = esc(SES.bw.join(" ")) || "&nbsp;"; } return; }
     if (t.hasAttribute("data-undo") && !SES.done) { const u = (SES.used || []).pop(); if (u) { u.disabled = false; u.classList.remove("sel"); SES.built = SES.built.slice(0, -1); $("#built").innerHTML = esc(SES.built) || "&nbsp;"; } return; }
     if (t.hasAttribute("data-show") && it.k === "flash") {
       const w = it.word; const inp = document.querySelector("#card input.ans");
@@ -4348,6 +4837,7 @@ document.addEventListener("keydown", ev => {
     if (SES.pend && !SES.done) { const g = { n: 0, w: 2 }[key]; if (g != null) { click("[data-selfg='" + g + "']"); return; } }
     if (it.k === "mc" && !SES.done) { const k = "abcd1234".indexOf(key); if (k >= 0) { click("#card [data-o='" + (k % 4) + "']"); return; } }
     if (it.k === "flash") { if (!SES.done && (key === " " || key === "enter")) { click("[data-show]"); return; } if (SES.done) { const g = { n: 0, t: 1, w: 2, "1": 0, "2": 1, "3": 2 }[key]; if (g != null) { click("[data-g='" + g + "']"); return; } } }
+    if (it.k === "build" && !SES.done) { if (key === "backspace") { click("[data-undo]"); return; } if (key === "enter") { click("[data-check]"); return; } }
     if (it.k === "anag" && !SES.done) {
       if (key === "backspace") { click("[data-undo]"); return; }
       if (key === "enter") { click("[data-check]"); return; }
@@ -4637,7 +5127,8 @@ function buildDaily() {
   for (let i = 0; v.filter(Boolean).length < 8 && i < 50; i++) { const src = i % 3 !== 2 && mineW.length ? mineW : other; const w = pick(src); if (!w) continue; const x = vocabItem(w, pick(["mc1", "mc2", "type", "cloze", "cloze", "anag"]), pool); if (x) v.push(x); }
   const g = [];
   if (TC) TC.many(TC.exam, 4).forEach(x => g.push(x));
-  if (IPO) IPO.many(IPO.exam, 2).forEach(x => g.push(x));
+  if (IPO) IPO.many(IPO.exam, 1).forEach(x => g.push(x));
+  if (IPO2) { const y = IPO2.single(); if (y) g.push(y); }
   ["indcong", "pron", "conn"].forEach(k => { const x = GEN.GENS[k] && GEN.GENS[k].f(); if (x) g.push(x); });
   const tp = pick(G); const x0 = tp ? pick(topicItems(tp)) : null; if (x0) g.push(x0);
   const tx = Object.keys(S.texts).length ? buildText(null, 1)[0] : null; if (tx) g.push(tx);
@@ -4653,7 +5144,7 @@ function vStart() {
   const newAvail = allWords().filter(w => userDecks.includes(w.deck) && !srsGet(w.ref)).length;
   const combos = Math.round(GEN.combos() / 1000);
   return "<h1>Na dziś</h1><button class=daily data-act=daily><b>Trening dnia →</b><span>Trzy bloki: 8 słówek (najpierw z Twoich lekcji), 9 zadań z gramatyki z wyjaśnieniami i krótki tekst do czytania. Za każdym razem inny zestaw.</span></button>" + xpBar()
-    + "<div class=grid2 style='margin-bottom:12px'>" + (IPO ? "<button class=tile data-go=ipo><b>Kurs: periodo ipotetico →</b><span class=mut>Typy I, II, III i misto — teoria krok po kroku i 9 poziomów</span></button>" : "") + (TC ? "<button class=tile data-go=czasy><b>Kurs: czasy i tryby →</b><span class=mut>Mapa czasów i 10 poziomów: od form do wyboru czasu bez podpowiedzi</span></button>" : "") + "</div>"
+    + "<div class=grid2 style='margin-bottom:12px'>" + (IPO ? "<button class=tile data-go=ipo><b>Kurs: periodo ipotetico →</b><span class=mut>Typy I, II, III i misto — ściąga na osi czasu, 9 poziomów i 8 nowych sposobów ćwiczenia</span></button>" : "") + (TC ? "<button class=tile data-go=czasy><b>Kurs: czasy i tryby →</b><span class=mut>Mapa czasów i 10 poziomów: od form do wyboru czasu bez podpowiedzi</span></button>" : "") + "</div>"
     + "<div class=grid2>"
     + "<button class=tile data-act=srs><span class=big>" + (due + Math.min(left, newAvail)) + "</span><b>Powtórka słówek</b><span class=mut>" + due + " do powtórki, " + Math.min(left, newAvail) + " nowych z Twoich zestawów</span></button>"
     + "<button class=tile data-go=gry><span class=big>" + combos + " tys.</span><b>Koło fortuny</b><span class=mut>Zakręć i graj — tyle kombinacji zadań z czasów i trybów</span></button>"
@@ -4671,7 +5162,7 @@ function vStart() {
 
 
 /* ====== lekcje: wczytanie słówek i tekstów z lekcji (raz, bez duplikatów) ====== */
-const SEEDID = /^(n1118|l2311|luff)-/;
+const SEEDID = new RegExp("^(n1118|" + LESSONS.map(l => l.id).join("|") + ")-");
 function fixTwins() {
   const by = new Map(); let n = 0;
   Object.values(S.words).forEach(w => { const k = loose(bare(w.it)); if (!by.has(k)) by.set(k, []); by.get(k).push(w); });
@@ -4762,6 +5253,11 @@ function vIpo() {
   if (!IPO) return vGram();
   let h = "<p class=small><a href='#gramatyka'>← Gramatyka</a></p><h1>Periodo ipotetico — kurs</h1><p>Idź po kolei: najpierw formy, potem rozpoznawanie typu, na końcu pełne zdania. Każdy poziom to 12 nowych, losowych zadań — możesz powtarzać do skutku. Gdy masz 80% na poziomie, przejdź dalej.</p>";
   h += "<div class=row><button class='btn pri' data-ipo=exam>Egzamin: 20 zadań z całości</button><button class=btn data-ipo=all>Bez końca</button></div>";
+  if (IPO2) h += "<details class=box open><summary><b>Ściąga: cztery typy na osi czasu + rymowanki</b></summary><div class=theory>" + IPO2.CHEAT + "</div></details>";
+  if (IPO2) {
+    const M2 = [["meaning", "ipoM", "Co jest naprawdę?", "Dwa kroki: czy warunek i skutek są realne, nierealne teraz, czy nie stały się wtedy? Typ wychodzi sam."], ["sit", "ipoS", "Sytuacja → zdanie", "24 sytuacje z życia (Panda, praca, podróż). Z sytuacji wybierasz typ i formy."], ["chain", "ipoC", "Jedno zdanie, cztery światy", "To samo zdanie po kolei w typie I, II, III i misto — widać, co się zmienia."], ["forms", "ipoF", "Cztery formy gdybania", "Czasownik i osoba → 4 formy: dwa congiuntivo i dwa condizionale. Silnik całego gdybania."], ["err", "ipoE", "Znajdź błąd", "Czy w zdaniu jest błąd — w warunku, w skutku, czy nigdzie?"], ["build", "ipoB", "Ułóż z klocków", "Polskie zdanie → włoskie z klocków, dwa klocki są pułapką. Dobre na rysik i ekran dotykowy."], ["flash", "", "Błyskawica 60 s", "Ile typów rozpoznasz w minutę? Rekord: " + (S.misc.best.ipo || 0) + "."], ["weak", "", "Moje słabe punkty", "Aplikacja częściej daje ćwiczenia, w których najczęściej się mylisz."]];
+    h += "<h2>Nowe sposoby ćwiczenia</h2><div class=scroll><table>" + M2.map(([k, c, n, d]) => { const a = c ? S.stat[c] : null; const pc = a && a[1] ? Math.round(100 * a[0] / a[1]) : null; return "<tr><td><b>" + esc(n) + "</b>" + (pc != null ? " <span class=lvl>" + pc + "%</span>" : "") + "<br><span class='small mut'>" + esc(d) + "</span></td><td style='text-align:right'><button class='btn sm' data-ipo2='" + k + "'>Ćwicz</button></td></tr>"; }).join("") + "</table></div>";
+  }
   h += "<details class=box" + (Object.keys(S.stat).some(k => k.startsWith("ipoL")) ? "" : " open") + "><summary>Wyjaśnienie: jak to działa (przeczytaj najpierw)</summary><div class=theory>" + IPO.TH + "</div></details>";
   h += "<h2>Poziomy</h2><div class=scroll><table>" + IPO.levels.map(k => { const L = IPO.L[k], a = S.stat["ipoL" + k]; const pc = a && a[1] ? Math.round(100 * a[0] / a[1]) : null; return "<tr><td><b>" + k + ". " + esc(L.n) + "</b>" + (pc != null ? " <span class=lvl>" + pc + "%" + (pc >= 80 && a[1] >= 10 ? " ✓" : "") + "</span>" : "") + "<br><span class='small mut'>" + esc(L.d) + "</span></td><td style='text-align:right'><button class='btn sm' data-ipo='" + k + "'>Ćwicz</button></td></tr>"; }).join("") + "</table></div>";
   return h;
@@ -4965,7 +5461,7 @@ function vPostep() {
   let h = "<h1>Postęp</h1><p>Twoich słówek: <b>" + userWords().length + "</b> · wszystkich w aplikacji: <b>" + ws.length + "</b> · już ćwiczonych: <b>" + seen.length + "</b> · do powtórki teraz: <b>" + dueWords().length + "</b></p>";
   h += "<h2>Jak dobrze znasz słówka</h2><p class=small>Im dalej w prawo, tym rzadziej słówko wraca — znaczy, że je umiesz.</p><table>" + boxes.map((b, i) => "<tr><td style='white-space:nowrap'>" + lbl[i] + "</td><td style='width:60%'><div style='height:18px;border:2px solid var(--line);width:" + Math.max(2, 100 * b / mx) + "%;background:var(--ink)'></div></td><td style='text-align:right'>" + b + "</td></tr>").join("") + "</table>";
   h += "<h2>Gramatyka</h2><table><tr><th>Temat</th><th style='text-align:right'>zrobione</th><th style='text-align:right'>dobrze</th></tr>" + G.map(t => { const s = topicScore(t); return "<tr><td><a href='#g-" + t.id + "'>" + esc(t.n) + "</a></td><td style='text-align:right'>" + s.done + "/" + s.total + "</td><td style='text-align:right'>" + (s.done ? Math.round(100 * s.ok / s.done) + "%" : "–") + "</td></tr>"; }).join("") + "</table>";
-  h += "<h2>Kursy i czytanie</h2><table><tr><th>Co</th><th style='text-align:right'>zrobione</th><th style='text-align:right'>dobrze</th></tr>" + [["Kurs: czasy i tryby", ["tcL1", "tcL4", "tcL6", "tcL7", "tcL9", "tcL10", "ppimpf", "aux", "indcong", "futcond", "dice"]], ["Kurs: periodo ipotetico", ["ipoL1", "ipoL2", "ipoL3", "ipoL4", "ipoL5", "ipoL6", "ipoL7", "ipoL8", "ipoL9", "ipo", "ipoT"]], ["Czytanie ze zrozumieniem", ["read"]], ["Teksty z lukami", ["cloze"]], ["Łączniki", ["conn"]]].map(([n, cats]) => { let ok = 0, all = 0; cats.forEach(c => { const a = S.stat[c]; if (a) { ok += a[0]; all += a[1]; } }); return "<tr><td>" + n + "</td><td style='text-align:right'>" + all + "</td><td style='text-align:right'>" + (all ? Math.round(100 * ok / all) + "%" : "—") + "</td></tr>"; }).join("") + "</table>";
+  h += "<h2>Kursy i czytanie</h2><table><tr><th>Co</th><th style='text-align:right'>zrobione</th><th style='text-align:right'>dobrze</th></tr>" + [["Kurs: czasy i tryby", ["tcL1", "tcL4", "tcL6", "tcL7", "tcL9", "tcL10", "ppimpf", "aux", "indcong", "futcond", "dice"]], ["Kurs: periodo ipotetico", ["ipoL1", "ipoL2", "ipoL3", "ipoL4", "ipoL5", "ipoL6", "ipoL7", "ipoL8", "ipoL9", "ipo", "ipoT", "ipoM", "ipoS", "ipoC", "ipoF", "ipoE", "ipoB"]], ["Czytanie ze zrozumieniem", ["read"]], ["Teksty z lukami", ["cloze"]], ["Łączniki", ["conn"]]].map(([n, cats]) => { let ok = 0, all = 0; cats.forEach(c => { const a = S.stat[c]; if (a) { ok += a[0]; all += a[1]; } }); return "<tr><td>" + n + "</td><td style='text-align:right'>" + all + "</td><td style='text-align:right'>" + (all ? Math.round(100 * ok / all) + "%" : "—") + "</td></tr>"; }).join("") + "</table>";
   h += "<h2>Ustawienia</h2><div class=fields><div class=fld><label for=npd>Nowych słówek dziennie</label><select id=npd>" + [5, 10, 15, 20, 30, 50].map(n => "<option" + (S.misc.newPerDay === n ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div><div class=fld><label for=goal>Cel punktów na dzień</label><select id=goal>" + [50, 100, 150, 200, 300].map(n => "<option" + (S.misc.goal === n ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div></div>"
     + "<div class=chips><label class='chk" + (S.misc.eink ? " on" : "") + "'><input type=checkbox id=eink" + (S.misc.eink ? " checked" : "") + ">Tryb e-ink (bez animacji)</label>" + (canSpeak() ? "<label class='chk" + (S.misc.autoSay ? " on" : "") + "'><input type=checkbox id=autosay" + (S.misc.autoSay ? " checked" : "") + ">Czytaj na głos odpowiedzi sprzedawcy</label>" : "") + "</div>";
   h += "<h3>Jak odpowiadam na tym urządzeniu</h3><p class=small>Ustawienie dotyczy tylko tego urządzenia: np. rysik na BOOX-ie, klawiatura na telefonie. Gdy dotkniesz ekranu rysikiem, aplikacja sama przełączy się na pismo odręczne.</p><div class=chips><button class='chk" + (!PEN() ? " on" : "") + "' data-input=keys>Klawiatura</button><button class='chk" + (PEN() ? " on" : "") + "' data-input=pen>Rysik (pismo odręczne)</button></div>"
@@ -5046,6 +5542,17 @@ document.addEventListener("click", ev => {
   if (a === "seedall") { LESSONS.forEach(L => { delete S.misc.seeded[L.id]; L.words.forEach(x => { delete S.del[x.id]; }); }); saveState("del"); SEED_DONE = false; runSeed(); rerender(); return; }
   if (t.dataset.ipo) { const k = t.dataset.ipo; if (k === "exam") return startSession("Periodo ipotetico — egzamin", IPO.many(IPO.exam, 20), "#ipo"); if (k === "all") return startSession("Periodo ipotetico — bez końca", IPO.many(IPO.exam, 6), "#ipo", null, { more: n => IPO.many(IPO.exam, n) }); const L = IPO.L[+k]; return startSession("Kurs " + k + ": " + L.n, IPO.many(L.f, 12), "#ipo"); }
   if (a === "daily") return startSession("Trening dnia", buildDaily(), "#start");
+  if (t.dataset.ipo2) {
+    const k = t.dataset.ipo2, X = IPO2;
+    if (k === "meaning") return startSession("Co jest naprawdę?", X.many(X.meaning, 12), "#ipo");
+    if (k === "sit") return startSession("Sytuacja → zdanie", shuf(X.SIT).slice(0, 12).map(s => Math.random() < 0.55 ? X.sitFill(s) : X.sitMc(s)), "#ipo");
+    if (k === "chain") return startSession("Jedno zdanie, cztery światy", X.many(X.chain, 12), "#ipo");
+    if (k === "forms") return startSession("Cztery formy gdybania", X.many(X.forms4, 10), "#ipo");
+    if (k === "err") return startSession("Znajdź błąd", X.many(X.errHunt, 12), "#ipo");
+    if (k === "build") return startSession("Ułóż z klocków", X.many(X.build, 10), "#ipo");
+    if (k === "flash") return startSession("Błyskawica: rozpoznaj typ", X.many(X.flash, 12), "#ipo", null, { sprint: 60, bestKey: "ipo", more: n => X.many(X.flash, n) });
+    if (k === "weak") return startSession("Moje słabe punkty", X.many(() => X.weak(S.stat), 12), "#ipo", null, { more: n => X.many(() => X.weak(S.stat), n) });
+  }
   if (t.dataset.tc) { const k = t.dataset.tc; if (k === "exam") return startSession("Czasy — egzamin", TC.many(TC.exam, 20), "#czasy"); if (k === "all") return startSession("Czasy — bez końca", TC.many(TC.exam, 6), "#czasy", null, { more: n => TC.many(TC.exam, n) }); const L = TC.L[+k]; return startSession("Czasy " + k + ": " + L.n, TC.many(L.f, 12), "#czasy"); }
   if (t.dataset.read) { const tx = READ.texts.find(x => x.id === t.dataset.read); return startSession("Czytanie: " + tx.n, readItems(tx.id), "#czytanie"); }
   if (t.dataset.cloze) { const c = READ.cloze.find(x => x.id === t.dataset.cloze); return startSession("Luki: " + c.n, clozeItems(c.id), "#czytanie"); }
